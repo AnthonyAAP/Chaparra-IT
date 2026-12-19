@@ -6,7 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 // https://astro.build/config
 export default defineConfig({
 site: 'https://anthonyaap.github.io',
-base: '/Chaparra-IT',
+base: '/Chaparra-it',
 
   vite: {
     plugins: [tailwindcss()]
