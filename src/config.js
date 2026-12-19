@@ -1,6 +1,9 @@
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const img = (p) => `${base}${p}`;
+
 export const site = {
   nombre: "Chaparra IT Solutions",
-  logo: "/logo1.png",
+  logo: img("/logo1.png"),
   whatsapp: "51910130829", // 51 = Perú, sin espacios ni +
   telefono: "910 130 829",
   zonas: ["Chaparra", "Pampa Huara", "Quicacha", "Achanizo", "Molino", "Arasqui"],
@@ -8,37 +11,37 @@ export const site = {
     {
       titulo: "Cámaras de seguridad",
       texto: "Instalación, configuración y revisión de sistemas de videovigilancia.",
-      imagen: "/servicios/camaras.jpg",
+      imagen: img("/Servicios/camaras.jpg"),
       detalles: ["Instalación de cámaras y DVR/NVR", "Cableado y fuentes de poder", "Acceso desde tu celular", "Revisión y mantenimiento"],
     },
     {
       titulo: "Computadoras",
       texto: "Reparación, mantenimiento, formateo y mejoras de rendimiento.",
-      imagen: "/servicios/pc.jpg",
+      imagen: img("/Servicios/pc.jpg"),
       detalles: ["Formateo e instalación de programas", "Limpieza interna y cambio de pasta térmica", "Ampliación de memoria y disco", "Eliminación de virus"],
     },
     {
       titulo: "Laptops",
       texto: "Diagnóstico, cambio de pantalla, batería, disco y limpieza interna.",
-      imagen: "/servicios/laptop.jpg",
+      imagen: img("/Servicios/laptop.jpg"),
       detalles: ["Cambio de pantalla, batería y teclado", "Cambio de disco por uno más rápido", "Limpieza y mantenimiento", "Diagnóstico de fallas"],
     },
     {
       titulo: "Impresoras",
       texto: "Reparación, configuración y solución de errores de impresión.",
-      imagen: "/servicios/impresora.jpg",
+      imagen: img("/Servicios/impresora.jpg"),
       detalles: ["Configuración por cable y WiFi", "Limpieza de cabezales", "Solución de errores y atascos", "Sistemas de tinta continua"],
     },
     {
       titulo: "Redes e internet",
       texto: "Instalación de WiFi, cableado y mejora de señal en casa o negocio.",
-      imagen: "/servicios/red.jpg",
+      imagen: img("/Servicios/red.jpg"),
       detalles: ["Instalación de routers y repetidores", "Cableado de red", "Mejora de señal en toda la casa", "Configuración de seguridad"],
     },
     {
       titulo: "Páginas web",
       texto: "Diseño y creación de páginas web modernas para tu negocio.",
-      imagen: "/servicios/web.jpg",
+      imagen: img("/Servicios/web.jpg"),
       detalles: ["Diseño moderno para celular y PC", "Botón directo a WhatsApp", "Dominio y publicación", "Cambios y actualizaciones"],
     },
   ],
@@ -53,27 +56,27 @@ export const horario = "Lunes a sábado, 8:00 a. m. a 7:00 p. m.";
 export const clientes = [
   {
     nombre: "I.E. Nuestro Heroes de la Guerra del Pacífico",
-    logo: "/clientes/NHGP.jpg",
+    logo: img("/clientes/NHGP.jpg"),
     descripcion: "Soporte técnico y mantenimiento de equipos de oficina.",
     trabajos: [
-      { imagen: "/clientes/empresa1-1.jpg", titulo: "Instalación de cámaras de seguridad", detalle: "4 cámaras con grabador y acceso desde el celular." },
-      { imagen: "/clientes/empresa1-2.jpg", titulo: "Mantenimiento de computadoras", detalle: "Limpieza interna y formateo de 6 equipos." },
+      { imagen: img("/clientes/empresa1-1.jpg"), titulo: "Instalación de cámaras de seguridad", detalle: "4 cámaras con grabador y acceso desde el celular." },
+      { imagen: img("/clientes/empresa1-2.jpg"), titulo: "Mantenimiento de computadoras", detalle: "Limpieza interna y formateo de 6 equipos." },
     ],
   },
   {
     nombre: "Coporacion ADC S.A.C.",
-    logo: "/clientes/adc.jpg",
+    logo: img("/clientes/adc.jpg"),
     descripcion: "Red de internet y WiFi para todo el local.",
     trabajos: [
-      { imagen: "/clientes/empresa2-1.jpg", titulo: "Cableado y WiFi", detalle: "Red nueva con señal en todos los ambientes." },
+      { imagen: img("/clientes/empresa2-1.jpg"), titulo: "Cableado y WiFi", detalle: "Red nueva con señal en todos los ambientes." },
     ],
   },
   {
     nombre: "Municipalidad Provincial de Tacna",
-    logo: "/clientes/munitacna.jpg",
+    logo: img("/clientes/munitacna.jpg"),
     descripcion: "Página web y soporte de impresoras.",
     trabajos: [
-      { imagen: "/clientes/empresa3-1.jpg", titulo: "Página web del negocio", detalle: "Diseño moderno con botón de WhatsApp." },
+      { imagen: img("/clientes/empresa3-1.jpg"), titulo: "Página web del negocio", detalle: "Diseño moderno con botón de WhatsApp." },
     ],
   },
 ];
