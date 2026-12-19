@@ -1,0 +1,363 @@
+---
+import { chat, site } from "../config.js";
+
+const datos = {
+  titulo: chat.titulo,
+  saludo: chat.saludo,
+  menu: chat.menu,
+  nodos: chat.nodos,
+  zonas: site.zonas,
+  base: `https://wa.me/${site.whatsapp}?text=`,
+};
+---
+
+<div class="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-3">
+  <button
+    type="button"
+    id="chat-teaser"
+    hidden
+    class="chat-teaser max-w-[15rem] rounded-2xl rounded-br-sm border border-cyan-400/40 bg-slate-900 px-4 py-3 text-left text-slate-100 shadow-xl shadow-cyan-500/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
+  >
+    <span class="flex items-center gap-2 text-base font-bold text-cyan-300">
+      Conversemos
+      <span class="flex gap-1" aria-hidden="true">
+        <span class="chat-dot h-1.5 w-1.5 rounded-full bg-cyan-300"></span>
+        <span class="chat-dot h-1.5 w-1.5 rounded-full bg-cyan-300"></span>
+        <span class="chat-dot h-1.5 w-1.5 rounded-full bg-cyan-300"></span>
+      </span>
+    </span>
+    <span class="mt-0.5 block text-sm text-slate-300">Cuéntanos qué equipo falla y te ayudamos.</span>
+  </button>
+
+  <div
+    id="chat-panel"
+    role="dialog"
+    aria-label="Chat de ayuda"
+    hidden
+    class="w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-slate-700 bg-slate-900 text-slate-100 shadow-2xl shadow-black/50"
+  >
+    <div class="flex h-[min(32rem,72vh)] flex-col">
+      <div class="flex items-center justify-between gap-3 bg-gradient-to-r from-cyan-400 to-blue-500 px-4 py-3 text-slate-950">
+        <div class="min-w-0">
+          <p class="truncate font-semibold">{chat.titulo}</p>
+          <p class="flex items-center gap-1.5 text-xs">
+            <span class="h-2 w-2 rounded-full bg-emerald-700"></span>
+            {chat.estado}
+          </p>
+        </div>
+        <button
+          type="button"
+          id="chat-cerrar"
+          aria-label="Cerrar chat"
+          class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xl transition hover:bg-slate-950/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-950"
+        >
+          ×
+        </button>
+      </div>
+      <div id="chat-mensajes" class="flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <button
+    type="button"
+    id="chat-abrir"
+    aria-label="Abrir chat de ayuda"
+    aria-expanded="false"
+    class="chat-lanzador relative flex items-center gap-3 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 shadow-lg shadow-cyan-500/30 transition-shadow hover:shadow-xl hover:shadow-cyan-400/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+  >
+    <span class="chat-aro pointer-events-none absolute inset-0 rounded-full border-2 border-cyan-300" aria-hidden="true"></span>
+    <span class="chat-avatar relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-slate-950">
+      <svg viewBox="0 0 48 48" class="chat-robot h-10 w-10" aria-hidden="true">
+        <g class="chat-cabeza">
+          <line x1="24" y1="13" x2="24" y2="7" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"></line>
+          <circle class="chat-antena" cx="24" cy="6" r="2.5" fill="#25D366"></circle>
+          <rect x="7" y="21" width="3" height="9" rx="1.5" fill="#22d3ee"></rect>
+          <rect x="38" y="21" width="3" height="9" rx="1.5" fill="#22d3ee"></rect>
+          <rect x="10" y="13" width="28" height="23" rx="9" fill="#0f1b33" stroke="#22d3ee" stroke-width="2"></rect>
+          <g class="chat-ojos" data-chat-ojos>
+            <ellipse class="chat-ojo" cx="19" cy="23.5" rx="2.6" ry="3.2" fill="#67e8f9"></ellipse>
+            <ellipse class="chat-ojo" cx="29" cy="23.5" rx="2.6" ry="3.2" fill="#67e8f9"></ellipse>
+          </g>
+          <path d="M19 30.5q5 3.5 10 0" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" fill="none"></path>
+        </g>
+      </svg>
+      <svg viewBox="0 0 24 24" class="chat-icono-cerrar h-6 w-6 stroke-cyan-300" fill="none" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18"></path>
+      </svg>
+      <span class="chat-punto absolute -right-0.5 -top-0.5 h-3.5 w-3.5 rounded-full bg-[#25D366] ring-2 ring-slate-950" aria-hidden="true"></span>
+    </span>
+    <span class="chat-label text-base font-bold">Conversemos</span>
+  </button>
+</div>
+<style>
+  .chat-lanzador {
+    padding: 0.375rem 1.25rem 0.375rem 0.375rem;
+  }
+  .chat-lanzador[aria-expanded="true"] {
+    padding-right: 0.375rem;
+  }
+  .chat-lanzador[aria-expanded="true"] .chat-label,
+  .chat-lanzador[aria-expanded="true"] .chat-aro,
+  .chat-lanzador[aria-expanded="true"] .chat-punto,
+  .chat-lanzador[aria-expanded="true"] .chat-robot {
+    display: none;
+  }
+  .chat-icono-cerrar {
+    display: none;
+  }
+  .chat-lanzador[aria-expanded="true"] .chat-icono-cerrar {
+    display: block;
+  }
+  .chat-lanzador[data-visto] .chat-punto {
+    display: none;
+  }
+  .chat-cabeza {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    transition: transform 0.3s ease;
+  }
+  .chat-lanzador:hover .chat-cabeza {
+    transform: rotate(-8deg);
+  }
+  .chat-ojos {
+    transition: transform 0.12s ease-out;
+  }
+  .chat-ojo {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .chat-lanzador {
+      animation: chat-flota 3.6s ease-in-out infinite;
+    }
+    .chat-lanzador:hover {
+      animation-play-state: paused;
+    }
+    .chat-aro {
+      animation: chat-aro 2.4s ease-out infinite;
+    }
+    .chat-ojo {
+      animation: chat-parpadeo 4.5s infinite;
+    }
+    .chat-antena {
+      animation: chat-antena 1.6s ease-in-out infinite;
+    }
+    .chat-teaser:not([hidden]) {
+      animation: chat-pop 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.25) both;
+    }
+    .chat-dot {
+      animation: chat-dot 1.2s ease-in-out infinite;
+    }
+    .chat-dot:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+    .chat-dot:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+  }
+
+  @keyframes chat-flota {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+  @keyframes chat-aro {
+    0% { transform: scale(1); opacity: 0.7; }
+    100% { transform: scale(1.25, 1.55); opacity: 0; }
+  }
+  @keyframes chat-parpadeo {
+    0%, 92%, 100% { transform: scaleY(1); }
+    95% { transform: scaleY(0.1); }
+  }
+  @keyframes chat-antena {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.25; }
+  }
+  @keyframes chat-pop {
+    0% { opacity: 0; transform: translateY(12px) scale(0.85); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes chat-dot {
+    0%, 100% { opacity: 0.3; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(-3px); }
+  }
+</style>
+<script id="chat-datos" type="application/json" is:inline set:html={JSON.stringify(datos)}></script>
+
+<script>
+  const datos = JSON.parse(document.getElementById("chat-datos")?.textContent || "{}");
+  const abrir = document.getElementById("chat-abrir") as HTMLButtonElement;
+  const cerrar = document.getElementById("chat-cerrar") as HTMLButtonElement;
+  const panel = document.getElementById("chat-panel") as HTMLElement;
+  const lista = document.getElementById("chat-mensajes") as HTMLElement;
+  const teaser = document.getElementById("chat-teaser") as HTMLButtonElement;
+  const reducir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  let iniciado = false;
+  let ocupado = false;
+
+  const bajar = () =>
+    lista.scrollTo({ top: lista.scrollHeight, behavior: reducir ? "auto" : "smooth" });
+  const pausa = (ms: number) =>
+    new Promise((r) => setTimeout(r, reducir ? 0 : ms));
+
+  const burbuja = (texto: string, quien: "bot" | "yo") => {
+    const fila = document.createElement("div");
+    fila.className = quien === "yo" ? "flex justify-end" : "flex justify-start";
+    const b = document.createElement("div");
+    b.className =
+      quien === "yo"
+        ? "max-w-[85%] rounded-2xl rounded-br-sm bg-cyan-400 px-4 py-2.5 text-sm text-slate-950"
+        : "max-w-[85%] rounded-2xl rounded-bl-sm bg-slate-800 px-4 py-2.5 text-sm text-slate-100";
+    b.textContent = texto;
+    fila.appendChild(b);
+    lista.appendChild(fila);
+    bajar();
+  };
+
+  const bot = async (texto: string) => {
+    const fila = document.createElement("div");
+    fila.className = "flex justify-start";
+    fila.innerHTML =
+      '<div class="flex gap-1 rounded-2xl rounded-bl-sm bg-slate-800 px-4 py-3" aria-hidden="true">' +
+      '<span class="h-2 w-2 animate-pulse rounded-full bg-slate-400"></span>' +
+      '<span class="h-2 w-2 animate-pulse rounded-full bg-slate-400" style="animation-delay:150ms"></span>' +
+      '<span class="h-2 w-2 animate-pulse rounded-full bg-slate-400" style="animation-delay:300ms"></span></div>';
+    lista.appendChild(fila);
+    bajar();
+    await pausa(650);
+    fila.remove();
+    burbuja(texto, "bot");
+  };
+
+  const quitarChips = () => lista.querySelectorAll("[data-chat-chips]").forEach((e) => e.remove());
+
+  const chips = (items: { texto: string; accion: () => void }[]) => {
+    quitarChips();
+    const caja = document.createElement("div");
+    caja.setAttribute("data-chat-chips", "");
+    caja.className = "flex flex-wrap gap-2 pt-1";
+    items.forEach((it) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = it.texto;
+      b.className =
+        "rounded-full border border-cyan-400/50 px-3.5 py-2 text-left text-sm text-cyan-200 transition hover:bg-cyan-400/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300";
+      b.addEventListener("click", () => {
+        if (!ocupado) it.accion();
+      });
+      caja.appendChild(b);
+    });
+    lista.appendChild(caja);
+    bajar();
+  };
+
+  const botonWsp = (mensaje: string) => {
+    const fila = document.createElement("div");
+    const a = document.createElement("a");
+    a.href = datos.base + encodeURIComponent(mensaje);
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.textContent = "Continuar por WhatsApp";
+    a.className =
+      "inline-block rounded-xl bg-[#25D366] px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-[#1ebe5d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-300";
+    fila.appendChild(a);
+    lista.appendChild(fila);
+    bajar();
+  };
+
+  const menu = () =>
+    chips(
+      datos.menu.map((id: string) => ({
+        texto: datos.nodos[id].texto,
+        accion: () => elegir(id),
+      }))
+    );
+
+  const elegir = async (id: string) => {
+    const nodo = datos.nodos[id];
+    ocupado = true;
+    quitarChips();
+    burbuja(nodo.texto, "yo");
+    await bot(nodo.respuesta);
+
+    if (nodo.zonas) {
+      ocupado = false;
+      chips(
+        datos.zonas.map((z: string) => ({
+          texto: z,
+          accion: async () => {
+            ocupado = true;
+            quitarChips();
+            burbuja(z, "yo");
+            await bot(`Sí, llegamos a ${z}. Cuéntanos qué necesitas por WhatsApp y coordinamos.`);
+            botonWsp(`Hola, estoy en ${z} y necesito soporte técnico`);
+            await pausa(400);
+            ocupado = false;
+            menu();
+          },
+        }))
+      );
+      return;
+    }
+
+    if (nodo.wsp) botonWsp(nodo.wsp);
+    await pausa(400);
+    ocupado = false;
+    menu();
+  };
+
+  const iniciar = async () => {
+    iniciado = true;
+    ocupado = true;
+    await bot(datos.saludo);
+    ocupado = false;
+    menu();
+  };
+
+  const alternar = (mostrar: boolean) => {
+    panel.hidden = !mostrar;
+    teaser.hidden = true;
+    abrir.setAttribute("aria-expanded", String(mostrar));
+    abrir.setAttribute("aria-label", mostrar ? "Cerrar chat de ayuda" : "Abrir chat de ayuda");
+    if (mostrar && !iniciado) iniciar();
+    if (mostrar) bajar();
+  };
+
+  abrir.addEventListener("click", () => alternar(panel.hidden));
+  cerrar.addEventListener("click", () => {
+    alternar(false);
+    abrir.focus();
+  });
+  teaser.addEventListener("click", () => alternar(true));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !panel.hidden) {
+      const abierto = document.querySelector("dialog[open]");
+      if (!abierto) alternar(false);
+    }
+  });
+  // Los ojos del robot siguen el mouse
+  const ojos = document.querySelector<SVGGElement>("[data-chat-ojos]");
+  const avatar = document.querySelector<HTMLElement>(".chat-avatar");
+  if (ojos && avatar && !reducir) {
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        const r = avatar.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2);
+        const dy = e.clientY - (r.top + r.height / 2);
+        const d = Math.hypot(dx, dy) || 1;
+        const f = Math.min(d / 120, 1) * 2.2;
+        ojos.style.transform = `translate(${(dx / d) * f}px, ${(dy / d) * f}px)`;
+      },
+      { passive: true }
+    );
+  }
+
+  // Quita el punto de aviso una vez que abren el chat
+  abrir.addEventListener("click", () => abrir.setAttribute("data-visto", ""));
+  
+  setTimeout(() => {
+    if (panel.hidden) teaser.hidden = false;
+  }, 6000);
+</script>

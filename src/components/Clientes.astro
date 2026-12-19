@@ -1,0 +1,132 @@
+---
+import { clientes } from "../config.js";
+---
+
+<section id="clientes" class="bg-[#050a16] px-6 py-20 text-slate-100">
+  <div class="mx-auto max-w-6xl">
+    <h2 class="text-2xl font-bold sm:text-3xl">Empresas que confían en nosotros</h2>
+    <p class="mt-3 max-w-xl text-slate-400">Toca una empresa para ver el trabajo que hicimos con ella.</p>
+
+    <div class="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
+      {clientes.map((c, i) => (
+        <button
+          type="button"
+          data-cliente={i}
+          aria-pressed="false"
+          class="group overflow-hidden rounded-2xl border border-slate-700/70 bg-slate-900 text-left transition duration-300 hover:-translate-y-1 hover:border-cyan-400/70 hover:shadow-2xl hover:shadow-cyan-500/15 aria-pressed:border-cyan-400 aria-pressed:shadow-2xl aria-pressed:shadow-cyan-500/20 motion-reduce:transition-none motion-reduce:hover:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+        >
+          <div class="relative aspect-square overflow-hidden bg-gradient-to-br from-slate-800 to-slate-900">
+            <span class="absolute inset-0 flex items-center justify-center text-5xl font-bold text-slate-600" aria-hidden="true">
+              {c.nombre.charAt(0)}
+            </span>
+            <img
+              src={c.logo}
+              alt={`Logo de ${c.nombre}`}
+              loading="lazy"
+              onerror="this.style.display='none'"
+              class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105 motion-reduce:transition-none"
+            />
+          </div>
+          <div class="flex items-center justify-between gap-2 px-4 py-3">
+            <span class="truncate text-sm font-medium text-slate-200">{c.nombre}</span>
+            <span class="text-cyan-300 transition group-hover:translate-x-0.5 group-aria-pressed:rotate-90" aria-hidden="true">›</span>
+          </div>
+        </button>
+      ))}
+    </div>
+
+    {clientes.map((c, i) => (
+      <div
+        data-panel={i}
+        hidden
+        class="mt-6 flex flex-col gap-4 rounded-2xl border border-cyan-400/30 bg-slate-900/70 p-6 sm:flex-row sm:items-center sm:justify-between"
+      >
+        <div>
+          <h3 class="text-xl font-semibold">{c.nombre}</h3>
+          <p class="mt-1 text-slate-400">{c.descripcion}</p>
+        </div>
+        <button
+          type="button"
+                    data-ver-trabajos={i}
+          class="shrink-0 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-6 py-3 font-semibold text-slate-950 transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+        >
+          Ver trabajos realizados
+        </button>
+      </div>
+    ))}
+  </div>
+
+  {clientes.map((c, i) => (
+    <dialog
+      data-dialogo={i}
+      aria-label={`Trabajos realizados para ${c.nombre}`}
+      class="m-auto w-[min(56rem,92vw)] rounded-2xl border border-slate-700 bg-slate-900 p-0 text-slate-100 backdrop:bg-black/75"
+    >
+      <div class="max-h-[85vh] overflow-y-auto p-6 sm:p-8">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <h3 class="text-2xl font-bold">{c.nombre}</h3>
+            <p class="mt-1 text-slate-400">Trabajos realizados</p>
+          </div>
+          <button
+            type="button"
+            data-cerrar
+            aria-label="Cerrar"
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-600 text-xl transition hover:border-cyan-400 hover:text-cyan-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
+          >
+            ×
+          </button>
+        </div>
+
+        <div class="mt-6 grid gap-5 sm:grid-cols-2">
+          {c.trabajos.map((t) => (
+            <figure class="overflow-hidden rounded-xl border border-slate-700/70 bg-slate-800/50">
+              <div class="relative aspect-[4/3] bg-gradient-to-br from-slate-800 to-slate-900">
+                <img
+                  src={t.imagen}
+                  alt={t.titulo}
+                  loading="lazy"
+                  onerror="this.style.display='none'"
+                  class="absolute inset-0 h-full w-full object-cover"
+                />
+              </div>
+              <figcaption class="p-4">
+                <p class="font-semibold">{t.titulo}</p>
+                <p class="mt-1 text-sm text-slate-400">{t.detalle}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </dialog>
+  ))}
+</section>
+
+<script>
+  const botones = document.querySelectorAll("[data-cliente]");
+  const paneles = document.querySelectorAll<HTMLElement>("[data-panel]");
+
+  botones.forEach((b) => {
+    b.addEventListener("click", () => {
+      const i = b.getAttribute("data-cliente");
+      botones.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      paneles.forEach((p) => (p.hidden = p.getAttribute("data-panel") !== i));
+    });
+  });
+
+  document.querySelectorAll("[data-ver-trabajos]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const d = document.querySelector<HTMLDialogElement>(
+        `[data-dialogo="${b.getAttribute("data-ver-trabajos")}"]`
+      );
+      d?.showModal();
+    });
+  });
+
+  document.querySelectorAll<HTMLDialogElement>("dialog[data-dialogo]").forEach((d) => {
+    d.querySelector("[data-cerrar]")?.addEventListener("click", () => d.close());
+    d.addEventListener("click", (e) => {
+      if (e.target === d) d.close();
+    });
+  });
+</script>

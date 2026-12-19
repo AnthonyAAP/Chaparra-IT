@@ -1,0 +1,32 @@
+---
+import "../styles/global.css";
+import Navbar from "../components/Navbar.astro";
+import Hero from "../components/Hero.astro";
+import Servicios from "../components/Servicios.astro";
+import Clientes from "../components/Clientes.astro";
+import PorQue from "../components/PorQue.astro";
+import Contacto from "../components/Contacto.astro";
+import Footer from "../components/Footer.astro";
+import ChatWidget from "../components/ChatWidget.astro";
+---
+
+<html lang="es" class="scroll-smooth scroll-pt-16">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="Soporte técnico y páginas web: cámaras, computadoras, laptops, impresoras y redes en Chaparra, Pampa Huara, Quicacha, Achanizo, Molino y Arasqui." />
+    <title>Chaparra IT Solutions | Soporte técnico</title>
+  </head>
+  <body class="bg-[#070d1a]">
+    <Navbar />
+    <main>
+      <Hero />
+      <Servicios />
+      <Clientes />
+      <PorQue />
+      <Contacto />
+    </main>
+    <Footer />
+    <ChatWidget />
+  </body>
+</html>

@@ -1,0 +1,133 @@
+---
+import { site, wsp } from "../config.js";
+
+const enlaces = [
+  { texto: "Servicios", href: "#servicios" },
+  { texto: "Empresas", href: "#clientes" },
+  { texto: "Por qué elegirnos", href: "#por-que" },
+  { texto: "Contacto", href: "#contacto" },
+];
+---
+
+<header class="fixed inset-x-0 top-0 z-50 border-b border-slate-800/80 bg-[#050a16]/80 backdrop-blur-md">
+  <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between px-6" aria-label="Principal">
+        <a
+      href="#inicio"
+      aria-label={`${site.nombre}, ir al inicio`}
+      class="flex items-center gap-3 font-bold tracking-tight text-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
+    >
+      <img
+        src={site.logo}
+        alt=""
+        onerror="this.style.display='none'"
+        class="h-10 w-auto max-w-[9rem] object-contain"
+      />
+      <span class="text-sm sm:text-base">{site.nombre}</span>
+    </a>
+
+    <ul class="hidden items-center gap-8 md:flex">
+      {enlaces.map((e) => (
+        <li>
+          <a
+            href={e.href}
+            data-enlace
+            class="text-sm text-slate-300 transition hover:text-cyan-300 aria-[current=true]:text-cyan-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
+          >
+            {e.texto}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="flex items-center gap-3">
+      <a
+        href={wsp()}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden rounded-lg bg-[#25D366] px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-[#1ebe5d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-300 sm:inline-block"
+      >
+        WhatsApp
+      </a>
+      <button
+        type="button"
+        id="menu-boton"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="menu-movil"
+        class="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-700 md:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
+      >
+        <svg viewBox="0 0 24 24" class="h-5 w-5 stroke-slate-100" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path id="icono-abrir" d="M4 7h16M4 12h16M4 17h16"></path>
+          <path id="icono-cerrar" d="M6 6l12 12M18 6L6 18" class="hidden"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <div id="menu-movil" hidden class="border-t border-slate-800 bg-[#050a16]/95 px-6 pb-6 pt-2 md:hidden">
+    <ul class="flex flex-col">
+      {enlaces.map((e) => (
+        <li>
+          <a
+            href={e.href}
+            data-enlace
+            class="block border-b border-slate-800/70 py-4 text-slate-200 aria-[current=true]:text-cyan-300"
+          >
+            {e.texto}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a
+      href={wsp()}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mt-5 block rounded-xl bg-[#25D366] px-6 py-3 text-center font-semibold text-slate-950 transition hover:bg-[#1ebe5d]"
+    >
+      Escribir por WhatsApp
+    </a>
+  </div>
+</header>
+
+<script>
+  const boton = document.getElementById("menu-boton")!;
+  const menu = document.getElementById("menu-movil")!;
+  const abrir = document.getElementById("icono-abrir")!;
+  const cerrar = document.getElementById("icono-cerrar")!;
+
+  const alternar = (mostrar: boolean) => {
+    menu.hidden = !mostrar;
+    boton.setAttribute("aria-expanded", String(mostrar));
+    boton.setAttribute("aria-label", mostrar ? "Cerrar menú" : "Abrir menú");
+    abrir.classList.toggle("hidden", mostrar);
+    cerrar.classList.toggle("hidden", !mostrar);
+  };
+
+  boton.addEventListener("click", () => alternar(menu.hidden));
+  menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => alternar(false)));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") alternar(false);
+  });
+  window.matchMedia("(min-width: 768px)").addEventListener("change", (e) => {
+    if (e.matches) alternar(false);
+  });
+
+  // Resalta el enlace de la sección visible
+  const enlaces = document.querySelectorAll<HTMLAnchorElement>("[data-enlace]");
+  const secciones = Array.from(enlaces)
+    .map((a) => document.querySelector(a.getAttribute("href") || ""))
+    .filter((s): s is Element => !!s);
+
+  const observador = new IntersectionObserver(
+    (entradas) => {
+      entradas.forEach((e) => {
+        if (!e.isIntersecting) return;
+        enlaces.forEach((a) =>
+          a.setAttribute("aria-current", String(a.getAttribute("href") === `#${e.target.id}`))
+        );
+      });
+    },
+    { rootMargin: "-40% 0px -55% 0px" }
+  );
+  secciones.forEach((s) => observador.observe(s));
+</script>

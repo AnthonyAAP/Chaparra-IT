@@ -1,0 +1,31 @@
+---
+import { site, wsp, horario } from "../config.js";
+---
+
+<section id="contacto" class="relative overflow-hidden bg-[#050a16] px-6 py-24 text-slate-100">
+  <div class="pointer-events-none absolute -bottom-40 left-1/2 h-[26rem] w-[40rem] -translate-x-1/2 rounded-full bg-blue-600/25 blur-3xl"></div>
+  <div class="relative mx-auto max-w-3xl text-center">
+    <h2 class="text-3xl font-bold sm:text-5xl">¿Algo no funciona? Escríbenos ahora</h2>
+    <p class="mx-auto mt-5 max-w-xl text-lg text-slate-300">
+      Cuéntanos el problema por WhatsApp y te decimos cómo lo resolvemos.
+    </p>
+    <div class="mt-10 flex flex-wrap justify-center gap-4">
+      <a
+        href={wsp()}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-xl bg-[#25D366] px-8 py-4 text-lg font-semibold text-slate-950 shadow-lg shadow-green-500/25 transition hover:bg-[#1ebe5d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-300"
+      >
+        WhatsApp {site.telefono}
+      </a>
+      <a
+        href={`tel:+${site.whatsapp}`}
+        class="rounded-xl border border-slate-600 px-8 py-4 text-lg font-semibold transition hover:border-cyan-400 hover:text-cyan-300"
+      >
+        Llamar
+      </a>
+    </div>
+    <p class="mt-8 text-slate-400">{horario}</p>
+    <p class="mt-1 text-slate-400">Zonas: {site.zonas.join(", ")}</p>
+  </div>
+</section>
